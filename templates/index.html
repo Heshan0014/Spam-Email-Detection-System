@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-badge">ML Spam Detection</div>
+      <h1>Instant spam detection with your trained model.</h1>
+      <p>
+        Paste an email, drop in a text file, and let the backend use your saved
+        <strong>TF-IDF + SVC</strong> pipeline to classify it in one click.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Model</span>
+          <strong>SVC</strong>
+        </div>
+        <div class="stat-card">
+          <span>Vectorizer</span>
+          <strong>TF-IDF</strong>
+        </div>
+        <div class="stat-card">
+          <span>Input</span>
+          <strong>Email text / file</strong>
+        </div>
+      </div>
+
+      <div class="sample-panel">
+        <div class="sample-heading">Quick samples</div>
+        <div class="sample-buttons">
+          <button type="button" class="sample-btn" data-sample="Congratulations! You have won a free iPhone. Click here now to claim your prize.">Spam sample</button>
+          <button type="button" class="sample-btn" data-sample="Hi, just checking if we are still on for the meeting tomorrow at 10 AM.">Normal sample</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Predict now</p>
+          <h2>Email Scanner</h2>
+        </div>
+        <span class="pill">Live API</span>
+      </div>
+
+      <form id="predict-form" class="predict-form">
+        <label class="field">
+          <span>Email content</span>
+          <textarea id="email-text" name="text" rows="10" placeholder="Paste the email body here..."></textarea>
+        </label>
+
+        <label class="upload-card" for="email-file">
+          <input id="email-file" name="email_file" type="file" accept=".txt,.eml,.log,.csv,text/plain" />
+          <div>
+            <strong>Drop a file</strong>
+            <p>Upload a plain text or .eml email file. The backend reads it directly.</p>
+          </div>
+          <span id="file-name">No file selected</span>
+        </label>
+
+        <button class="submit-btn" type="submit">
+          <span>Analyze email</span>
+          <span class="arrow">→</span>
+        </button>
+      </form>
+
+      <div id="result-card" class="result-card idle">
+        <div class="result-top">
+          <span class="result-label">Waiting for input</span>
+          <span class="result-badge">Ready</span>
+        </div>
+        <div class="result-main">
+          <h3 id="result-title">Your prediction will appear here</h3>
+          <p id="result-copy">Use a sample, paste an email, or upload a file to get started.</p>
+        </div>
+        <div class="result-meta">
+          <div>
+            <span>Confidence</span>
+            <strong id="confidence-value">--</strong>
+          </div>
+          <div>
+            <span>Raw score</span>
+            <strong id="score-value">--</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
